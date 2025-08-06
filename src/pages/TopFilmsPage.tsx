@@ -1,44 +1,18 @@
 import { useState, useEffect } from "react";
-import axios from "axios";
-import { MovieCard } from "./MovieCard";
 
-
-interface filmsDataI {
-  imdbId: string;
-  kinopoiskId: number;
-  nameEn: string | null;
-  nameOriginal: string;
-  nameRu: string;
-  posterUrl: string;
-  posterUrlPreview: string;
-  ratingImdb: number;
-  ratingKinopoisk: number;
-  year: number;
-}
+import { MovieCard } from "../components/MovieCard/MovieCard";
+import { fetchData } from "../sevices/fetcher/fetchData";
+import { IFilmsData } from "../utils/interfaces";
 
 export const TopFilmsPage = () => {
-  const api_key = process.env.REACT_APP_API_KEY;
+ 
 
-  const [filmsData, setFilmData] = useState<filmsDataI[]>([]);
-
-  async function fetchData() {
-    try {
-      const response = await axios.get(
-        `https://kinopoiskapiunofficial.tech/api/v2.2/films`,
-        {
-          headers: {
-            "X-API-KEY": api_key,
-          },
-        }
-      );
-
-      setFilmData(response.data.items);
-    } catch {}
-  }
+  const [filmsData, setFilmData] = useState<IFilmsData[]>([]);
 
   useEffect(() => {
-    fetchData();
+    fetchData<IFilmsData[]>("http://localhost:8080/films", setFilmData);
   }, []);
+
   return (
     <div className="movie-page">
       <div className="container">
@@ -48,10 +22,10 @@ export const TopFilmsPage = () => {
         <div></div>
         <div className="movie-grid">
           {filmsData &&
-            filmsData.map((filmItem : filmsDataI) => {
+            filmsData.map((filmItem : IFilmsData) => {
               return (
                 <MovieCard
-                  key={filmItem.kinopoiskId}
+                  key={filmItem.id}
                   {...filmItem}
                   type="movie"
                 />

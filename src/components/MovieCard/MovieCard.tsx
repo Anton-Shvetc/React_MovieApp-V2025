@@ -1,24 +1,17 @@
 // import { GlobalContext } from "../GlobalContext/GlobalState";
 // import { Link } from "react-router-dom";
- import { MovieControls } from "../components/MovieControls";
+import { MovieControls } from "../MovieControls";
+import { IMovieCard } from "../../utils/interfaces";
 
-interface MovieCardI {
-  nameRu: string;
-  posterUrl: string;
-  ratingImdb: number;
-  ratingKinopoisk: number;
-  kinopoiskId: number;
-  type: string;
-}
+
 
 export const MovieCard = ({
   nameRu,
   posterUrl,
-  ratingImdb,
   ratingKinopoisk,
-  kinopoiskId,
-  type
-}: MovieCardI) => {
+  id,
+  type,
+}: IMovieCard) => {
   // const { ShowMoreInfo } = useContext(GlobalContext);
 
   return (
@@ -32,9 +25,9 @@ export const MovieCard = ({
 
         <img src={posterUrl} alt=""></img>
 
-        <MovieControls type={type} movieId={kinopoiskId} />
+        <MovieControls type={type} movieId={id} />
         <div className="movie-card_average">
-          <p>Рейтинг IMBD: {ratingImdb ? ratingImdb : "ND"}</p>
+          {/* <p>Рейтинг IMBD: {ratingImdb ? ratingImdb : "ND"}</p> */}
           <p>Рейтинг: {ratingKinopoisk}</p>
         </div>
       </div>

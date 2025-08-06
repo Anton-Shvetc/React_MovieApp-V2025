@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import store from "../store/store";
-import { MovieCard } from "./MovieCard";
+import { MovieCard } from "../components/MovieCard/MovieCard";
 import { useSelector } from "react-redux";
 import {
   TextField,
